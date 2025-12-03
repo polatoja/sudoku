@@ -1,0 +1,121 @@
+GPU Sudoku Solver Performance Comparison (Updated: 2, 45, 81 Candidates)
+==========================================================================
+
+Profiles Included:
+- 2 candidates (measured via Nsight)
+- 45 candidates (measured via Nsight)
+- 81 candidates (measured via Nsight)
+
+---------------------------------------------------------------------------
+1. GPU Kernel Performance
+---------------------------------------------------------------------------
+
+2 candidates:
+  Total kernel time: 5,631,109 ns  (≈ 5.63 ms)  fileciteturn1file2
+
+45 candidates:
+  Total kernel time: 31,585 ns (≈ 31.6 µs)  fileciteturn0file1
+
+81 candidates:
+  Total kernel time: 18,112 ns (≈ 18.1 µs)  fileciteturn0file2
+
+Ranking (fastest → slowest):
+1. 81 candidates  (18 µs)
+2. 45 candidates  (32 µs)
+3. 2 candidates   (5.63 ms)
+
+Observation:
+- 2 candidates is *extremely slow* because GPU is massively underutilized.
+- Kernel time drops 300× when going from 2 → 81 candidates.
+
+---------------------------------------------------------------------------
+2. GPU Memory Transfer (MB moved)
+---------------------------------------------------------------------------
+
+2 candidates:
+  H→D: 0.002 MB   (2 copies)  fileciteturn1file0
+  D→H: 0.000 MB
+
+45 candidates:
+  H→D: 0.129 MB   (2 copies)  fileciteturn0file4
+  D→H: 0.000 MB
+
+81 candidates:
+  H→D: 0 MB       (2 copies)  fileciteturn0file5
+  D→H: 0 MB
+
+Ranking (best → worst):
+1. 81 candidates (0 MB)
+2. 2 candidates  (0.002 MB)
+3. 45 candidates (0.129 MB)
+
+---------------------------------------------------------------------------
+3. GPU Memory Transfer Time
+---------------------------------------------------------------------------
+
+2 candidates:
+  Total memory time: ~3,872 ns  (≈ 3.9 µs)  fileciteturn1file1
+
+45 candidates:
+  Total memory time: 14,592 ns (≈ 14.6 µs)  fileciteturn0file7
+
+81 candidates:
+  Total memory time: 3,648 ns (≈ 3.6 µs)   fileciteturn0file8
+
+Ranking (best → worst):
+1. 81 candidates  (~3.6 µs)
+2. 2 candidates   (~3.9 µs)
+3. 45 candidates  (~14.6 µs)
+
+---------------------------------------------------------------------------
+4. Total GPU Time (Kernel + Memory)
+---------------------------------------------------------------------------
+
+2 candidates:
+  ≈ 5,631,109 ns + 3,872 ns ≈ 5.64 ms
+
+45 candidates:
+  ≈ 31,585 ns + 14,592 ns ≈ 46 µs
+
+81 candidates:
+  ≈ 18,112 ns + 3,648 ns ≈ 22 µs
+
+Final Ranking (fastest → slowest):
+1. **81 candidates**   (~22 µs)
+2. **45 candidates**   (~46 µs)
+3. **2 candidates**    (~5.64 ms)
+
+---------------------------------------------------------------------------
+Conclusions & Recommendations
+---------------------------------------------------------------------------
+
+1. 2 candidates is **far too few**:
+   - GPU is idle
+   - Kernel takes 5.6 ms (300× slower than 81 candidates)
+
+2. 45 candidates gives good parallelism:
+   - ~46 µs total
+   - still slower than ideal
+
+3. 81 candidates is the current sweet spot:
+   - ~22 µs total (fastest)
+   - minimal memory transfers
+   - good GPU occupancy
+
+4. Next optimization steps:
+   - Increase parallel tasks to 128–256–512 using improved task generation.
+   - Avoid CPU→GPU memory copies in the slow path.
+   - Use 1 warp or 1 block per candidate for high occupancy.
+
+---------------------------------------------------------------------------
+Summary
+---------------------------------------------------------------------------
+More initial Sudoku tasks → more GPU threads → massive speedup.
+
+The jump from:
+- 2 candidates → 45 candidates gives **~120×** speedup  
+- 2 candidates → 81 candidates gives **~250×** speedup  
+- 45 candidates → 81 candidates gives **~2×** speedup  
+
+The solver benefits heavily from high parallelism.
+

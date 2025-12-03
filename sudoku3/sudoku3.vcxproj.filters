@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="include">
+      <UniqueIdentifier>{1745f436-f8af-4256-a479-c3458d7f5994}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cuda">
+      <UniqueIdentifier>{7b3a9396-ec19-4e94-afde-492cb3c63029}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{25050d1e-9328-48aa-971c-59cf7d4ff070}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="boards">
+      <UniqueIdentifier>{623b892d-0bc2-40b5-bdc0-8b3ea6174816}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\FilePicker.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\main.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Solver.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Sudoku.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\SudokuGPU.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\FilePicker.hpp">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Solver.hpp">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="cuda\SolverGPU.hpp">
+      <Filter>cuda</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Sudoku.hpp">
+      <Filter>include</Filter>
+    </ClInclude>
+    <ClInclude Include="include\SudokuGPU.hpp">
+      <Filter>include</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="boards\sudoku1.txt">
+      <Filter>boards</Filter>
+    </Text>
+    <Text Include="boards\sudoku2.txt">
+      <Filter>boards</Filter>
+    </Text>
+    <Text Include="boards\sudoku3.txt">
+      <Filter>boards</Filter>
+    </Text>
+  </ItemGroup>
+  <ItemGroup>
+    <CudaCompile Include="cuda\SolverGPU.cu">
+      <Filter>cuda</Filter>
+    </CudaCompile>
+  </ItemGroup>
+</Project>
